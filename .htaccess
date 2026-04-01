@@ -1,0 +1,9 @@
+# Security hardening for shared hosting
+Options -Indexes
+
+<FilesMatch "^(\.env|composer\.(json|lock)|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^storage/ - [F,L]

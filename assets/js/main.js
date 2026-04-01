@@ -8,27 +8,50 @@
 
   // ---------- Configuration ----------
   const CONFIG = {
-    // Google Apps Script Web App URL - UPDATE THIS AFTER DEPLOYMENT
-    GOOGLE_SCRIPT_URL: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec'
+    LEAD_API_ENDPOINT: '/api/lead.php',
+    REQUEST_TIMEOUT_MS: 10000
   };
 
-  // ---------- Submit to Google Apps Script ----------
-  async function submitToGoogleScript(data) {
+  // ---------- Lead Submission ----------
+  async function submitLead(payload) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), CONFIG.REQUEST_TIMEOUT_MS);
+
     try {
-      const response = await fetch(CONFIG.GOOGLE_SCRIPT_URL, {
+      const response = await fetch(CONFIG.LEAD_API_ENDPOINT, {
         method: 'POST',
-        mode: 'no-cors', // Required for Google Apps Script
         headers: {
-          'Content-Type': 'application/json',
+          'Content-Type': 'application/json'
         },
-        body: JSON.stringify(data)
+        credentials: 'same-origin',
+        signal: controller.signal,
+        body: JSON.stringify({
+          ...payload,
+          pageUrl: window.location.href,
+          referrer: document.referrer || '',
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+          userAgent: navigator.userAgent || '',
+          submittedAt: new Date().toISOString()
+        })
       });
-      
-      // With no-cors, we can't read the response, so assume success
+
+      let result = {};
+      try {
+        result = await response.json();
+      } catch (_) {
+        result = {};
+      }
+
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || 'Submission failed');
+      }
+
       return { success: true };
     } catch (error) {
-      console.error('Form submission error:', error);
+      console.error('Lead submission error:', error);
       return { success: false, error: error.message };
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
@@ -40,6 +63,48 @@
   const mobileMenu = document.querySelector('.mobile-menu');
   const mobileMenuClose = document.querySelector('.mobile-menu-close');
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function cleanValue(value) {
+    return String(value || '').trim();
+  }
+
+  function appendHoneypot(form) {
+    if (!form || form.querySelector('input[name="company_website"]')) return;
+
+    const hp = document.createElement('input');
+    hp.type = 'text';
+    hp.name = 'company_website';
+    hp.autocomplete = 'off';
+    hp.tabIndex = -1;
+    hp.setAttribute('aria-hidden', 'true');
+    hp.style.position = 'absolute';
+    hp.style.left = '-9999px';
+    hp.style.opacity = '0';
+    hp.style.pointerEvents = 'none';
+    form.appendChild(hp);
+  }
+
+  function collectFormData(form) {
+    const formData = new FormData(form);
+    const data = {};
+
+    for (const [key, value] of formData.entries()) {
+      data[key] = cleanValue(value);
+    }
+
+    return data;
+  }
+
+  function setButtonState(button, loadingText) {
+    if (!button) return () => {};
+    const original = button.innerHTML;
+    button.disabled = true;
+    button.textContent = loadingText;
+    return () => {
+      button.disabled = false;
+      button.innerHTML = original;
+    };
+  }
 
   // ---------- Header Scroll Effect ----------
   function handleHeaderScroll() {
@@ -187,6 +252,7 @@
       
       // Form submission
       if (this.form) {
+        appendHoneypot(this.form);
         this.form.addEventListener('submit', (e) => this.handleSubmit(e));
       }
       
@@ -213,18 +279,29 @@
     
     handleSubmit(e) {
       e.preventDefault();
-      
-      const formData = new FormData(this.form);
-      const data = Object.fromEntries(formData);
-      data.formType = 'popup';
-      
-      // Submit to Google Apps Script
-      submitToGoogleScript(data).then(result => {
+
+      if (!this.form.checkValidity()) {
+        this.form.reportValidity();
+        return;
+      }
+
+      const submitButton = this.form.querySelector('button[type="submit"]');
+      const resetButton = setButtonState(submitButton, 'Submitting...');
+      const data = collectFormData(this.form);
+
+      submitLead({
+        ...data,
+        formType: 'popup'
+      }).then(result => {
         if (result.success) {
           this.showSuccess();
-        } else {
-          alert('There was an error submitting your form. Please call us at (772) 467-5268.');
+          this.form.reset();
+          return;
         }
+
+        alert('There was an error submitting your form. Please call us at (772) 467-5268.');
+      }).finally(() => {
+        resetButton();
       });
     },
     
@@ -286,6 +363,8 @@
       const nextBtn = this.container.querySelector('.quiz-next');
       const prevBtn = this.container.querySelector('.quiz-prev');
       const options = this.container.querySelectorAll('.quiz-option');
+      const submitBtn = this.container.querySelector('.quiz-submit');
+      const quizForm = this.container.querySelector('.quiz-form');
       
       // Option selection
       options.forEach(option => {
@@ -313,6 +392,15 @@
       
       if (prevBtn) {
         prevBtn.addEventListener('click', () => this.prevStep());
+      }
+
+      if (quizForm) {
+        appendHoneypot(quizForm);
+        quizForm.addEventListener('submit', (e) => this.submitLead(e));
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', (e) => this.submitLead(e));
       }
       
       this.updateProgress();
@@ -358,6 +446,42 @@
       if (nextBtn) {
         nextBtn.textContent = this.currentStep === this.steps.length - 1 ? 'See Results' : 'Continue';
       }
+    },
+
+    submitLead(e) {
+      e.preventDefault();
+
+      const quizForm = this.container.querySelector('.quiz-form');
+      if (!quizForm) return;
+
+      if (!quizForm.checkValidity()) {
+        quizForm.reportValidity();
+        return;
+      }
+
+      const submitBtn = this.container.querySelector('.quiz-submit');
+      const resetButton = setButtonState(submitBtn, 'Submitting...');
+      const formData = collectFormData(quizForm);
+      const quizAnswers = { ...this.answers };
+      const quizScore = Object.keys(quizAnswers).length;
+
+      submitLead({
+        ...formData,
+        formType: 'quiz',
+        quiz_answers: quizAnswers,
+        quiz_score: String(quizScore)
+      }).then((result) => {
+        if (!result.success) {
+          alert('There was an error submitting your quiz. Please call us at (772) 467-5268.');
+          return;
+        }
+
+        // Redirect to thank you page on success
+        window.location.href = 'thank-you.html';
+        quizForm.reset();
+      }).finally(() => {
+        resetButton();
+      });
     }
   };
 
@@ -366,6 +490,7 @@
     const forms = document.querySelectorAll('form[data-validate]');
     
     forms.forEach(form => {
+      appendHoneypot(form);
       form.addEventListener('submit', (e) => {
         let isValid = true;
         
@@ -396,10 +521,57 @@
             showFieldError(field, 'Please enter a valid phone number');
           }
         });
+
+        // Check ZIP fields
+        form.querySelectorAll('[name="zip"], [name="postal_code"]').forEach(field => {
+          if (field.value && !isValidZip(field.value)) {
+            isValid = false;
+            showFieldError(field, 'Please enter a valid ZIP code');
+          }
+        });
         
         if (!isValid) {
           e.preventDefault();
         }
+      });
+    });
+  }
+
+  function initLeadForms() {
+    const formMap = [
+      { id: 'contact-form', formType: 'contact' },
+      { id: 'consultation-form', formType: 'consultation' }
+    ];
+
+    formMap.forEach(({ id, formType }) => {
+      const form = document.getElementById(id);
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        const submitButton = form.querySelector('button[type="submit"]');
+        const resetButton = setButtonState(submitButton, 'Submitting...');
+        const data = collectFormData(form);
+
+        const result = await submitLead({
+          ...data,
+          formType
+        });
+
+        if (!result.success) {
+          alert('There was an error submitting your form. Please call us at (772) 467-5268.');
+          resetButton();
+          return;
+        }
+
+        // Redirect to thank you page on success
+        window.location.href = 'thank-you.html';
       });
     });
   }
@@ -418,6 +590,10 @@
 
   function isValidPhone(phone) {
     return /^[\d\s\-\(\)\+]{10,}$/.test(phone);
+  }
+
+  function isValidZip(zip) {
+    return /^\d{5}(?:-\d{4})?$/.test(String(zip).trim());
   }
 
   // ---------- Smooth Scroll for Anchor Links ----------
@@ -484,6 +660,7 @@
     initGallerySlider();
     quiz.init();
     initForms();
+    initLeadForms();
     initSmoothScroll();
     initPhoneFormatting();
     setActiveNavLink();

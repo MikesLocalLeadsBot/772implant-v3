@@ -1,0 +1,8 @@
+# Runtime secrets
+.env
+
+# PHP dependencies
+/vendor/
+
+# Local logs
+/storage/logs/

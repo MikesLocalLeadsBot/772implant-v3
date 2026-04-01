@@ -1,0 +1,9 @@
+{
+  "name": "772implant/website",
+  "description": "Lead capture backend for 772 Implant site",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "phpmailer/phpmailer": "^6.9"
+  }
+}

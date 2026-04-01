@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank You - 772 Implant | Dental Implants Stuart, FL</title>
+  <meta name="description" content="Thank you for reaching out to 772 Implant. Dr. Horan and our team will contact you shortly to schedule your consultation.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Thank You - 772 Implant">
+  <meta property="og:description" content="Thank you for reaching out to 772 Implant. Dr. Horan and our team will contact you shortly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://772implant.com/thank-you">
+  <meta property="og:image" content="https://772implant.com/assets/images/logos/772Implant-Logo.png">
+  
+  <style>
+    /* Thank You Page Specific Styles */
+    .thank-you-page {
+      min-height: 100vh;
+      padding-top: 100px;
+      background: linear-gradient(135deg, var(--background) 0%, #e8f4f8 100%);
+    }
+    
+    .thank-you-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+    
+    .thank-you-card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(30, 77, 123, 0.12);
+      overflow: hidden;
+    }
+    
+    .thank-you-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      padding: 60px 40px;
+      text-align: center;
+      color: white;
+    }
+    
+    .thank-you-icon {
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    
+    .thank-you-icon svg {
+      width: 50px;
+      height: 50px;
+      fill: white;
+    }
+    
+    .thank-you-header h1 {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: white;
+    }
+    
+    .thank-you-header p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+    
+    .thank-you-body {
+      padding: 50px 40px;
+    }
+    
+    .thank-you-intro {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .thank-you-intro h2 {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    
+    .thank-you-intro p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .what-to-expect {
+      background: var(--background);
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 40px;
+    }
+    
+    .what-to-expect h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    
+    .expect-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    
+    .expect-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    
+    .expect-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .expect-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+    
+    .expect-content h4 {
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    
+    .expect-content p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+    
+    .directions-section {
+      margin-bottom: 40px;
+    }
+    
+    .directions-section h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    
+    .directions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    
+    @media (max-width: 768px) {
+      .directions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .clinic-address {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 16px;
+      padding: 32px;
+      color: white;
+    }
+    
+    .clinic-address h4 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .address-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    
+    .address-block svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    
+    .address-text {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    
+    .address-text strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+    
+    .hours-list {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .hours-list h5 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    
+    .hours-list ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      padding: 6px 0;
+      opacity: 0.95;
+    }
+    
+    .map-container {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      height: 100%;
+      min-height: 300px;
+    }
+    
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      border: none;
+    }
+    
+    .helpful-info {
+      background: #f8f9fa;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 40px;
+    }
+    
+    .helpful-info h3 {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .helpful-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    
+    .helpful-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: white;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    
+    .helpful-list li svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--secondary);
+      flex-shrink: 0;
+    }
+    
+    .thank-you-footer {
+      text-align: center;
+      padding-top: 20px;
+    }
+    
+    .thank-you-footer p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    
+    .thank-you-footer a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .thank-you-footer a:hover {
+      color: var(--primary-dark);
+    }
+    
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    
+    .phone-link svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--secondary);
+    }
+    
+    @media (max-width: 768px) {
+      .thank-you-header {
+        padding: 40px 24px;
+      }
+      
+      .thank-you-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .thank-you-header p {
+        font-size: 1rem;
+      }
+      
+      .thank-you-body {
+        padding: 32px 24px;
+      }
+      
+      .what-to-expect {
+        padding: 28px 20px;
+      }
+      
+      .clinic-address {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logos/772Implant-Logo-300x100.png" alt="772 Implant - Stuart, FL" width="150" height="50">
+      </a>
+      
+      <nav class="nav-desktop">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services/dental-implants.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <a href="tel:772-467-5268" class="btn btn-primary header-cta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+        </svg>
+        (772) 467-5268
+      </a>
+      
+      <button class="mobile-menu-btn" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay"></div>
+  <div class="mobile-menu">
+    <button class="mobile-menu-close" aria-label="Close menu">×</button>
+    <nav class="mobile-nav">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="about.html" class="mobile-nav-link">About</a></li>
+        <li><a href="services/dental-implants.html" class="mobile-nav-link">Services</a></li>
+        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+        <li><a href="tel:772-467-5268" class="mobile-nav-link phone">Call Us: (772) 467-5268</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Thank You Page Content -->
+  <main class="thank-you-page">
+    <div class="thank-you-container">
+      <div class="thank-you-card">
+        <!-- Header -->
+        <div class="thank-you-header">
+          <div class="thank-you-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+            </svg>
+          </div>
+          <h1>Thank You for Reaching Out!</h1>
+          <p>We've received your request and a member of our team will be in touch with you shortly.</p>
+        </div>
+
+        <!-- Body -->
+        <div class="thank-you-body">
+          <!-- Introduction -->
+          <div class="thank-you-intro">
+            <h2>We Look Forward to Meeting You</h2>
+            <p>Your inquiry is important to us, and we're thrilled you've taken the first step toward a healthier, more confident smile. Dr. Horan and our entire team are committed to providing you with exceptional care every step of the way.</p>
+          </div>
+
+          <!-- What to Expect -->
+          <div class="what-to-expect">
+            <h3>What Happens Next?</h3>
+            <div class="expect-grid">
+              <div class="expect-item">
+                <div class="expect-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/>
+                  </svg>
+                </div>
+                <div class="expect-content">
+                  <h4>Review Your Request</h4>
+                  <p>Our team will review your information and determine the best team member to assist you.</p>
+                </div>
+              </div>
+              
+              <div class="expect-item">
+                <div class="expect-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                  </svg>
+                </div>
+                <div class="expect-content">
+                  <h4>We'll Call You</h4>
+                  <p>Expect a friendly call from our office within 1-2 business days to discuss your needs.</p>
+                </div>
+              </div>
+              
+              <div class="expect-item">
+                <div class="expect-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                  </svg>
+                </div>
+                <div class="expect-content">
+                  <h4>Schedule Your Visit</h4>
+                  <p>Together, we'll find a convenient appointment time for your consultation.</p>
+                </div>
+              </div>
+              
+              <div class="expect-item">
+                <div class="expect-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                  </svg>
+                </div>
+                <div class="expect-content">
+                  <h4>Your Free Consultation</h4>
+                  <p>During your visit, Dr. Horan will create a personalized treatment plan just for you.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Directions -->
+          <div class="directions-section">
+            <h3>Find Our Office</h3>
+            <div class="directions-grid">
+              <div class="clinic-address">
+                <h4>772 Implant</h4>
+                
+                <div class="address-block">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                  </svg>
+                  <div class="address-text">
+                    <strong>900 SE Ocean Blvd., Suite A-103</strong>
+                    Stuart, FL 34994
+                  </div>
+                </div>
+                
+                <div class="address-block">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                  </svg>
+                  <div class="address-text">
+                    <a href="tel:772-467-5268" style="color: white; text-decoration: none;">(772) 467-5268</a>
+                  </div>
+                </div>
+                
+                <div class="hours-list">
+                  <h5>Office Hours</h5>
+                  <ul>
+                    <li><span>Monday</span><span>8:00 AM - 5:00 PM</span></li>
+                    <li><span>Tuesday</span><span>8:00 AM - 5:00 PM</span></li>
+                    <li><span>Wednesday</span><span>8:00 AM - 5:00 PM</span></li>
+                    <li><span>Thursday</span><span>8:00 AM - 5:00 PM</span></li>
+                    <li><span>Friday</span><span>8:00 AM - 2:00 PM</span></li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div class="map-container">
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3570.5839043!2d-80.2271!3d27.1668!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88dee5e5ccb33d8d%3A0x7e6e9f9f9f9f9f9f!2s900%20SE%20Ocean%20Blvd%2C%20Stuart%2C%20FL%2034994!5e0!3m2!1sen!2sus!4v1600000000000!5m2!1sen!2sus" 
+                  loading="lazy" 
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="772 Implant Location">
+                </iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- Helpful Info -->
+          <div class="helpful-info">
+            <h3>While You Wait</h3>
+            <ul class="helpful-list">
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span>Save our number so you recognize our call</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                <span>Write down any questions for Dr. Horan</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M18.36 9l.6 3H5.04l.6-3h12.72M20 4H4v2h16V4zm0 3H4l-1 5v2h1v6h10v-6h4v6h2v-6h1v-2l-1-5zM6 18v-4h6v4H6z"/></svg>
+                <span>Check your insurance coverage beforehand</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+                <span>Bring a list of current medications</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Footer -->
+          <div class="thank-you-footer">
+            <p>Have questions while you wait? Don't hesitate to reach out!</p>
+            <a href="tel:772-467-5268" class="phone-link">
+              <svg viewBox="0 0 24 24">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+              (772) 467-5268
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <img src="assets/images/logos/772Implant-Logo-150x150.png" alt="772 Implant" class="footer-logo">
+          <p>Board-certified dental implant specialists serving Stuart, Port St. Lucie, and the greater Treasure Coast area.</p>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Dr. Horan</a></li>
+            <li><a href="services/dental-implants.html">Dental Implants</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services/all-on-4.html">All-On-4 Implants</a></li>
+            <li><a href="services/full-mouth-dental-implants.html">Full Mouth Reconstruction</a></li>
+            <li><a href="services/dentures.html">Dentures</a></li>
+            <li><a href="services/cosmetic-dentistry.html">Cosmetic Dentistry</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h4>Contact Us</h4>
+          <div class="footer-address">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            <span>900 SE Ocean Blvd., Suite A-103<br>Stuart, FL 34994</span>
+          </div>
+          <div class="footer-phone">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+            <a href="tel:772-467-5268">(772) 467-5268</a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 772 Implant. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
